@@ -34,7 +34,9 @@ File `test/TestLibrary.java`
     
     /// JNA Wrapper for library test
     
-    public interface TestLibrary extends com.sun.jna.Library { public TestLibrary INSTANCE =(TestLibrary)com.sun.jna.Native.loadLibrary("test", TestLibrary.class);
+    public interface TestLibrary extends com.sun.jna.Library {
+
+        public TestLibrary INSTANCE =(TestLibrary)com.sun.jna.Native.loadLibrary("test", TestLibrary.class);
     
         /**
          * <i>native declaration : /Users/ochafik/Prog/Java/null:9</i><br>
