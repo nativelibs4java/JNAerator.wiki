@@ -1,14 +1,16 @@
-JNAerator Files
+#JNAerator Files
 
 As the number of arguments needed for a project might quickly grow and produce insane command lines, you might consider putting some or all of your arguments in a *.jnaerator file (preferably, config.jnaerator).
 
 Please read JNAeratorFiles for more details about these files, and JNAeratorFAQ for more general questions.
 
-Syntax
+#Syntax
 
+```
 java -jar jnaerator.jar options headerFiles dynamicLibrariesFiles
+```
 
-Options
+#Options
 
 file
 Any header (or directory containing headers at any level of hierarchy), shared library, *.bridgesupport file or *.jnaerator file file: OptionalFile
