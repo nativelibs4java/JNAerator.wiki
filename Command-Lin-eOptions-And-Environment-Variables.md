@@ -1,16 +1,16 @@
-#JNAerator Files
+###JNAerator Files
 
 As the number of arguments needed for a project might quickly grow and produce insane command lines, you might consider putting some or all of your arguments in a *.jnaerator file (preferably, config.jnaerator).
 
 Please read JNAeratorFiles for more details about these files, and JNAeratorFAQ for more general questions.
 
-#Syntax
+##Syntax
 
 ```
 java -jar jnaerator.jar options headerFiles dynamicLibrariesFiles
 ```
 
-#Options 
+##Options 
 The following part of this article can be generated with the -wikiHelp option of the jnaerator jar file
 
  * ** file
@@ -271,7 +271,7 @@ The following part of this article can be generated with the -wikiHelp option of
   _argumentsFile.jnaerator_: ExistingFile
 
 
-#Environment Variables
+##Environment Variables
 
 All of these variables may be overridden by setting the environment variable (set VAR=value on Windows, export VAR=value on most unices) or through Java properties (java -DVAR=value -jar jnaerator.jar ...).
 
