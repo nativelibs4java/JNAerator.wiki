@@ -24,7 +24,7 @@
 
 `java -jar jnaerator.jar -library Test Test.h -o . -v -noJar -noComp`
 
-(see CommandLineOptionsAndEnvironmentVariables for more options)
+(see [[Command Line Options And Environment Variables]] for more options)
 
 JNAerator output
 
@@ -158,7 +158,7 @@ File `test/TestLibrary.java`
 
 # More examples
 
-Please read the page Documentation.
+Please read the page [[Documentation]].
 
 # Try it for yourself !
 
@@ -166,4 +166,4 @@ Simply download jna.jar and jnaerator.jar and you'll be generating your JNA inte
 
 # Nothing works as expected ?
 
-Please read JNAeratorFAQ and TroubleShootingJNAeration, or post your question to the JNA users mailing list.
+Please read [[JNAerator FAQ|FAQ]] and [[Troubleshooting JNAeration]], or post your question to the JNA users mailing list.
