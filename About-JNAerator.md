@@ -1,6 +1,6 @@
 ##Credits & License
 
-Please read CreditsAndLicense
+Please read [[Credits And License]]
 
 ##JNAerator
 
@@ -15,4 +15,4 @@ JNAerator comes as a command-line tool with a limited GUI front-end.
 ```
 java -jar jnaerator.jar options headerFiles
 ```
-See CommandLineOptionsAndEnvironmentVariables for more details.
+See [[Command Line Options And Environment Variables]] for more details.
