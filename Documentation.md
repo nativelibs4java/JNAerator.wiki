@@ -1,6 +1,6 @@
 Here are a few links to useful pieces of documentation for JNAerator :
 
-* Simple example : [SimpleMeaningfulExample](SimpleMeaningfulExample).
+* Simple example : [SimpleMeaningfulExample](Simple-Meaningful-Example).
 * JNAerator's [FAQ](FAQ)
 * How JNAerator maps [C](C-to-Java-Transformation)/[ObjectiveC](Objective-C) to Java/JNA
 * JNAerator's supported [command line options and environment variables](Command-Lin-eOptions-And-Environment-Variables)
