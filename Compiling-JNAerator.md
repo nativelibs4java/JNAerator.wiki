@@ -1,4 +1,5 @@
-To build JNAerator, run the following commands: 
+To build JNAerator, run the following commands:
+
     git clone git://github.com/ochafik/nativelibs4java.git 
     cd nativelibs4java 
     cd libraries/jnaerator 
@@ -6,7 +7,8 @@ To build JNAerator, run the following commands:
 
 You'll find `jnaerator-x-shaded.jar` in `nativelibs4java/libraries/jnaerator/jnaerator/target`.
 
-If you also wish to build BridJ, run the following from the nativelibs4java folder: 
+If you also wish to build BridJ, run the following from the nativelibs4java folder:
+
     cd libraries/BridJ 
     mvn clean install 
     ../scripts/listRuntime 
