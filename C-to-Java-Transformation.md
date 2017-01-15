@@ -228,7 +228,19 @@ public static class S extends com.sun.jna.Structure {
 
 In C/C++/Objective-C, it is possible to make use of anonymous types, such as in the following code : 
 ```c
-void ComplexArgFunction( struct { union { enum { A, B } e; float f; } u; long v; void (*fptr)(); }* pArg );
+void ComplexArgFunction( struct {
+    union {
+        enum {
+            A, B
+        }
+        e;
+        float f;
+    }
+    u;
+    long v;
+    void (*fptr)();
+}
+* pArg );
 ```
 which is roughly equivalent to the "deanonymized" version : 
 ```c
