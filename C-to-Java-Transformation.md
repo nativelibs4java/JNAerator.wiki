@@ -423,4 +423,4 @@ public static final int X = 10;
 
 #Objective-C Classes
 
-See [ObjectiveC](../Objective-C)
+See [[ObjectiveC|Objective-C]]
