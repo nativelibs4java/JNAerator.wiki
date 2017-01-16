@@ -181,17 +181,17 @@ long (*foo[10])(union {
 becomes
 ```java
 public fptr_callback fptr;
-public interface fptr_callbackextends com.sun.jna.Callback {
+public interface fptr_callback extends com.sun.jna.Callback {
 	com.sun.jna.NativeLong callback();
 }
 
 public functions_callback[] functions = new functions_callback [(8)] ;
-public interface functions_callbackextends com.sun.jna.Callback {
+public interface functions_callback extends com.sun.jna.Callback {
 	void callback(com.sun.jna.Pointer arg1);
 }
 
 public foo_callback[] foo = new foo_callback [(10)] ;
-public interface foo_callbackextends com.sun.jna.Callback {
+public interface foo_callback extends com.sun.jna.Callback {
 	com.sun.jna.NativeLong callback(foo_callback_arg1_union.ByValue arg1);
 }
 
@@ -344,7 +344,8 @@ public static final class errno {
 
 	public static synchronized com.sun.jna.ptr.IntByReference get() {
 		if (errno == null) {
-			errno = new com.sun.jna.ptr.IntByReference();errno.setPointer(TestLibrary.INSTANCE.getGlobalVariableAddress("errno"));
+			errno = new com.sun.jna.ptr.IntByReference();
+                        errno.setPointer(TestLibrary.INSTANCE.getGlobalVariableAddress("errno"));
 		}
 		return errno;
 	}
