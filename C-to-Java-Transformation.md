@@ -1,4 +1,4 @@
-#Functions
+# Functions
 
 There may be more than one way to translate some arguments. For instance, a `const int* pInts` argument could be mapped to an `IntByReference`, an `IntBuffer` or an `int[]`.
 
@@ -12,6 +12,7 @@ As a result, the following function :
 int* process(int* pInts, const int* cpInts, const wchar_t* wstring, double d);
 ```
 is translated to:
+
 ```java
 /// @deprecated use the safer methods {@link #process(java.nio.IntBuffer, int[], com.sun.jna.WString, double)} and {@link #process(java.nio.IntBuffer, java.nio.IntBuffer, com.sun.jna.WString, double)} instead 
 @Deprecated
@@ -22,16 +23,19 @@ com.sun.jna.ptr.IntByReference process(java.nio.IntBuffer pInts, int cpInts[], c
 com.sun.jna.ptr.IntByReference process(java.nio.IntBuffer pInts, java.nio.IntBuffer cpInts, com.sun.jna.WString wstring, double d); 
 ```
 
-But of course in simple cases, there is only one or two translations: 
+But of course in simple cases, there is only one or two translations:
+
 ```c
 int process(void* ptr);
 ```
+
 becomes:
+
 ```java
 int process(com.sun.jna.Pointer ptr);
 ```
 
-#Structs
+# Structs
 
 JNAerated structs all get `ByReference` and `ByValue` subclasses (that have a struct-pointer-copy constructor) + a constructor with a `Pointer` and an offset, to cast any memory block to a struct.
 
@@ -44,7 +48,9 @@ struct B {
   A *pa;
 };
 ```
-becomes (comments were stripped out) : 
+
+becomes (comments were stripped out) :
+ 
 ```java
 public static class A extends com.sun.jna.Structure {
 
@@ -129,23 +135,25 @@ public static class B extends com.sun.jna.Structure {
 	public A.ByValue a;
 	public A.ByReference pa;
 }
-
 ```
 
-#Struct fields
+# Struct fields
 
-##Arrays fields
+## Arrays fields
 
-###Arrays fields with initializers
+### Arrays fields with initializers
 
 Arrays struct fields with initializers are converted to Java arrays : 
+
 ```c
 int iarr[4];
 char *csarr[3][4];
 char s[8];
 long *(*foo2[12][8]) ();
 ```
+
 becomes
+
 ```java
 public int[] iarr = new int[(4)];
 public com.sun.jna.ptr.ByteByReference[] csarr = new com.sun.jna.ptr.ByteByReference[3 * 4];
@@ -156,18 +164,21 @@ public interface foo2_callback extends com.sun.jna.Callback {
 }
 ```
 
-###Arrays fields with partial initializers
+### Arrays fields with partial initializers
 
 When an array has partial size initializers, JNAerator initializes the known part and switches to `Pointer` for the rest of the type : 
+
 ```c
 char *(*(**foo[][8])())[];
 ```
+
 becomes
+
 ```java
 public com.sun.jna.Pointer[] foo = new com.sun.jna.Pointer[8];
 ```
 
-#Callbacks fields
+# Callbacks fields
 
 ```c
 long (__cdecl *const fptr)();
@@ -178,7 +189,9 @@ long (*foo[10])(union {
 }
 );
 ```
+
 becomes
+
 ```java
 public fptr_callback fptr;
 public interface fptr_callback extends com.sun.jna.Callback {
@@ -206,14 +219,17 @@ public static class foo_callback_arg1_union extends com.sun.jna.Union {
 }
 ```
 
-#Bit Fields
+# Bit Fields
+
 ```c
 struct S {
   unsigned likes_jnaerator : 1; // Stored on 1 byte !
   unsigned int times_tried_it : 7; // stored on 7 bits
 }; 
 ```
+
 becomes:
+
 ```java
 /** Stored on 1 byte ! */
 public static class S extends com.sun.jna.Structure {
@@ -224,7 +240,8 @@ public static class S extends com.sun.jna.Structure {
 	public int times_tried_it;
 }
 ```
-#Anonymous types
+
+# Anonymous types
 
 In C/C++/Objective-C, it is possible to make use of anonymous types, such as in the following code : 
 ```c
@@ -242,7 +259,9 @@ void ComplexArgFunction( struct {
 }
 * pArg );
 ```
-which is roughly equivalent to the "deanonymized" version : 
+
+which is roughly equivalent to the "deanonymized" version:
+
 ```c
 typedef struct
 {
@@ -260,7 +279,8 @@ typedef struct
 } S;
 void ComplexArgFunction (S * pArg);
 ```
-##Deanonymization
+
+## Deanonymization
 
 As Java does not support such inline definition of anonymous types, JNA requires us to provide it with something that looks like the "deanonymized" version of the code, that is : choose arbitrary names for anonymous types.
 
@@ -268,7 +288,8 @@ Another option would be to simply skip everything anonymous, but this would excl
 
 In the deanonymizing process, JNAerator tries its best to choose names that make sense (hence no S, F, U, E, no Struct1, Union3... !).
 
-Here's what JNAerator produces out of the anonymous version : 
+Here's what JNAerator produces out of the anonymous version:
+
 ```java
  ... 
 public static class ComplexArgFunction_pArg_struct extends com.sun.jna.Structure { 
@@ -311,7 +332,7 @@ void ComplexArgFunction(ComplexArgFunction_pArg_struct.ByReference pArg);
 ...
 ```
 
-##Naming convention
+## Naming convention
 
 This is subject to change.
 
@@ -323,7 +344,7 @@ Deanonymized types get a suffix that indicate their type :
 
 The choice was made not to use Java naming conventions by default, because it would produce strange names when structures and fields have very short names.
 
-#Global Variables
+# Global Variables
 
 Global variables are JNAerated with a lazy implementation : we don't want to try and bind all of the globals when the interface is instantiated or some of its static initializers is called. This could lead to many linkage errors, and it's safer to wait until a global is actually used to provoke such a failure.
 
@@ -331,12 +352,14 @@ JNA provides the `NativeLibrary.getGlobalVariableAddress(symbolName)` method to 
 
 In JNAerated code, a global `int errno;` in library "c" is accessed through `CLibrary.errno.get()` (this returns directly an `IntByReference`).
 
-##Primitive values
+## Primitive values
 
 ```c
 int errno;
 ```
+
 becomes:
+
 ```java
 public static final class errno {
 
@@ -352,13 +375,15 @@ public static final class errno {
 }
 ```
 
-##Primitive pointers
+## Primitive pointers
 
 ```c
 int* pInt;
 void* pVoid;
 ```
+
 become:
+
 ```java
 public static final class pInt {
 
@@ -406,9 +431,9 @@ public static final class pVoid {
 }
 ```
 
-#Struct & struct pointers
+# Struct & struct pointers
 
-#Constant expressions & Defines
+# Constant expressions & Defines
 
 Constant expressions are typically not exported in dynamic libraries. Hence they are simply translated and put as static fields in the resulting interfaces
 
@@ -416,12 +441,14 @@ Constant expressions are typically not exported in dynamic libraries. Hence they
 #define X 10
 const int i = X + (1 + 2) * 4;
 ```
+
 becomes:
+
 ```java
 public static final int i = 10 + (1 + 2) * 4;
 public static final int X = 10;
 ```
 
-#Objective-C Classes
+# Objective-C Classes
 
 See [[ObjectiveC|Objective-C]]
