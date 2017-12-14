@@ -1,9 +1,12 @@
 A common use case
 
-Let's assume the following header from imaginary library LibGX (or OpenGX) : 
-``` typedef struct GXEntity_ GXEntity;
-
-GXEntity* gxCreateEntity(int someParam); void gxEntitySetValue(GXEntity* entity, int key, int value); int gxEntityGetValue(GXEntity* entity, int key); 
+Let's assume the following header from imaginary library LibGX (or OpenGX) :
+ 
+``` 
+typedef struct GXEntity_ GXEntity;
+GXEntity* gxCreateEntity(int someParam); 
+void gxEntitySetValue(GXEntity* entity, int key, int value); 
+int gxEntityGetValue(GXEntity* entity, int key); 
 ```
 
 With JNAerator up to version 0.9.4, it is generated (for BridJ runtime) as :
@@ -12,9 +15,10 @@ With JNAerator up to version 0.9.4, it is generated (for BridJ runtime) as :
 public native static TestLibrary.GXEntity gxCreateEntity(int someParam);
 public native static void gxEntitySetValue(TestLibrary.GXEntity entity, int key, int value);
 public native static int gxEntityGetValue(TestLibrary.GXEntity entity, int key); /// Pointer to unknown (opaque) type
+
 public static class GXEntity extends TypedPointer {
-  public GXEntity(long address) { super(address); }
-  public GXEntity(Pointer address) { super(address); }
+    public GXEntity(long address) { super(address); }
+    public GXEntity(Pointer address) { super(address); }
 };
 ```
 
@@ -24,11 +28,11 @@ What we'd like is :
 
 ```
 public static class GXEntity extends TypedPointer {
-  public GXEntity(long address) { super(address); }
-  public GXEntity(Pointer address) { super(address); }
-  public static GXEntity create(int someParam) { ... }
-  public void setValue(int key, int value) { ... }
-  public int getValue(int key) { ... }
+    public GXEntity(long address) { super(address); }
+    public GXEntity(Pointer address) { super(address); }
+    public static GXEntity create(int someParam) { ... }
+    public void setValue(int key, int value) { ... }
+    public int getValue(int key) { ... }
 }
 ```
 
