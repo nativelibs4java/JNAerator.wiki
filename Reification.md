@@ -52,10 +52,31 @@ The issue is that these optimizations are only available for functions and metho
 
 The following methods won't benefit from assembler optimizations : public native static TestLibrary.GXEntity gxCreateEntity(int someParam); public native static void gxEntitySetValue(TestLibrary.GXEntity entity, int key, int value);
 
-But the following "direct"-style methods will be optimized : public native static @Ptr long gxCreateEntity(int someParam); public native static void gxEntitySetValue(@Ptr long entity, int key, int value);
+But the following "direct"-style methods will be optimized : 
+```
+public native static @Ptr long gxCreateEntity(int someParam); 
+public native static void gxEntitySetValue(@Ptr long entity, int key, int value);
+```
 
-So here's the pitch : when creating the shortcut methods described above, JNAerator creates a second function signature that's optimizable and calls it with the appropriate wrappers : native static @Ptr long gxCreateEntity(int someParam); native static void gxEntitySetValue(@Ptr long entity, int key, int value); public static class GXEntity extends TypedPointer { public GXEntity(long address) { super(address); } public GXEntity(Pointer address) { super(address); } public static GXEntity create(int someParam) { long ret = gxCreateEntity(someParam); return ret == null ? null : new GXEntity(ret); } public void setValue(int key, int value) { gxEntitySetValue(this.peer, key, value); } public int getValue(int key) { return gxEntityGetValue(this.peer, key); } }
+So here's the pitch : when creating the shortcut methods described above, JNAerator creates a second function signature that's optimizable and calls it with the appropriate wrappers : 
+```
+native static @Ptr long gxCreateEntity(int someParam); 
+native static void gxEntitySetValue(@Ptr long entity, int key, int value); 
 
+public static class GXEntity extends TypedPointer { public GXEntity(long address) { super(address); } 
+    public GXEntity(Pointer address) { super(address); } 
+    public static GXEntity create(int someParam) { 
+        long ret = gxCreateEntity(someParam); 
+        return ret == null ? null : new GXEntity(ret); 
+    } 
+    public void setValue(int key, int value) { 
+        gxEntitySetValue(this.peer, key, value); 
+    } 
+    public int getValue(int key) { 
+        return gxEntityGetValue(this.peer, key); 
+    } 
+}
+```
 What gives ? * Maximum speed (if used with BridJ) * Maximum usability !
 
 Yay !
