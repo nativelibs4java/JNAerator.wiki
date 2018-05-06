@@ -1,34 +1,46 @@
-Introduction
+# Introduction
 
 JNAerator is available as a command-line tool, a GUI (JNAerator Studio) and a Maven plugin.
 
 It is however also possible to use it as a library, customizing its behaviour through standard configuration and / or clever subclassing.
 
-Customization Examples
+## Customization Examples
 
-JavaCL Generator
+### JavaCL Generator
 
 JavaCL ships with a Maven plugin that processes OpenCL source code and outputs wrappers that make the OpenCL code visible as Java classes.
 
-JavaCLGenerator.java
+**JavaCLGenerator.java**
 
 The JavaCL generator is used in all JavaCL Demos.
 
 Another user-contibuted example
 
-Contributed by Romain Rouvoy : ``` import java.io.; import java.util.logging.Logger; import static java.util.logging.Level.;
+Contributed by Romain Rouvoy : 
+```
+import java.io.; 
+import java.util.logging.Logger; 
+import static java.util.logging.Level.;
+import com.ochafik.lang.jnaerator.*; 
+import com.ochafik.lang.jnaerator.JNAerator.Feedback;
 
-import com.ochafik.lang.jnaerator.*; import com.ochafik.lang.jnaerator.JNAerator.Feedback;
-
-/** * JNAerator compiler implementation. * * @author Romain Rouvoy * @version 1.3 */ public class JNAeratorCompiler { private final JNAeratorConfig cfg = new JNAeratorConfig(); private final Feedback feedback = new FraSCAtiCompilerFeedback(Logger.getAnonymousLogger()); private final JNAerator generator = new JNAerator(this.cfg);
-
-public JNAeratorCompiler() {
-    this.cfg.compile = false;
-    this.cfg.skipLibraryInstanceDeclarations = true;
-    this.cfg.followIncludes = true;
-    this.cfg.runtime = JNAeratorConfig.Runtime.JNA;
-    this.cfg.autoConf = true;
-}
+/** 
+* JNAerator compiler implementation. 
+* 
+* @author Romain Rouvoy 
+* @version 1.3 
+*/ 
+public class JNAeratorCompiler {
+private final JNAeratorConfig cfg = new JNAeratorConfig(); 
+private final Feedback feedback = new FraSCAtiCompilerFeedback(Logger.getAnonymousLogger()); 
+private final JNAerator generator = new JNAerator(this.cfg);
+  public JNAeratorCompiler() {
+      this.cfg.compile = false;
+      this.cfg.skipLibraryInstanceDeclarations = true;
+      this.cfg.followIncludes = true;
+      this.cfg.runtime = JNAeratorConfig.Runtime.JNA;
+      this.cfg.autoConf = true;
+  }
 
 public final String interfaceName(File file) {
     String itf = packageName(file);
@@ -96,4 +108,4 @@ private static final class FraSCAtiCompilerFeedback implements Feedback {
             this.logger.fine("Generated wrappers are: " + result);
     }
 }
-} ```
+}
