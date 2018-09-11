@@ -7,7 +7,9 @@ By default, JNAerator creates ready-to-use compiled JARs with self-extractible n
 
 ## How to use MyLib.dll with MyLibHeader.h header from Java ?
 
-    java -jar jnaerator.jar MyLib.dll MyLibHeader.h -mode StandaloneJar will produce MyLib.jar
+    java -jar jnaerator.jar MyLib.dll MyLibHeader.h -mode StandaloneJar
+
+will produce MyLib.jar
 
 ## How to use MyLib.dll without headers from Java ?
 
