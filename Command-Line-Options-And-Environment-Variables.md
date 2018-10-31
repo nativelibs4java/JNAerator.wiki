@@ -20,11 +20,11 @@ java -jar jnaerator.jar options headerFiles dynamicLibrariesFiles
 
 *   **-noComp**
 
-    _(deprecated) Do not compile JNAerated headers_
+    _(deprecated) Do not compile JNAerated headers. Use `-mode Directory` instead._
 
 *   **-noJar**
 
-    _(deprecated) Do not create an output JAR_
+    _(deprecated) Do not create an output JAR. Use `-mode Directory` instead._
 
 *   **-noLibBundle**
 
