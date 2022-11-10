@@ -9,17 +9,17 @@ Interpreting More Complex Declarators (MSDN) (that one gives me nightmares and t
 Typedef Declarations (C) (MSDN)
 Reserved Keywords
 Cint : A C/C++ Interpreter
-http://www.clarionmag.com/cmag/v1/v1n8olepart2.html
+https://www.clarionmag.com/cmag/v1/v1n8olepart2.html
 Calling Conventions
 
-http://en.wikibooks.org/wiki/Reverse_Engineering/Calling_Conventions#THISCALL
-http://en.wikipedia.org/wiki/X86_calling_conventions#optlink
+https://en.wikibooks.org/wiki/Reverse_Engineering/Calling_Conventions#THISCALL
+https://en.wikipedia.org/wiki/X86_calling_conventions#optlink
 C++ Name Mangling
 
-http://en.wikipedia.org/wiki/Name_mangling#How_different_compilers_mangle_the_same_functions
-http://en.wikipedia.org/wiki/Microsoft_Visual_C%2B%2B_Name_Mangling
-http://www.fortran-2000.com/ArnaudRecipes/sharedlib.html
-http://mearie.org/documents/mscmangle
+https://en.wikipedia.org/wiki/Name_mangling#How_different_compilers_mangle_the_same_functions
+https://en.wikipedia.org/wiki/Microsoft_Visual_C%2B%2B_Name_Mangling
+https://www.fortran-2000.com/ArnaudRecipes/sharedlib.html
+https://mearie.org/documents/mscmangle
 Objective-C
 
 A Quick Objective-C 2.0 Tutorial

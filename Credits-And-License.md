@@ -1,6 +1,6 @@
 Overview
 
-http://sourceforge.net/donate/index.php?group_id=266856'>http://images.sourceforge.net/images/project-support.jpg' alt='Support This Project' border='0' width='88' height='32' /> See the list of donors here.
+https://sourceforge.net/donate/index.php?group_id=266856'>https://images.sourceforge.net/images/project-support.jpg' alt='Support This Project' border='0' width='88' height='32' /> See the list of donors here.
 
 JNAerator's parser and transformation code is Copyright Olivier Chafik (c) 2008-2010 (everything that lies in the com.ochafik.*, com.bridj.* and com.nativelibs4java.* packages]).
 

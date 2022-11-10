@@ -17,24 +17,24 @@ JNAerator is fully Maven-ized, which means that the following are possible:
     <repository>
       <id>sonatype</id>
       <name>Sonatype OSS Snapshots Repository</name>
-      <url>http://oss.sonatype.org/content/groups/public</url>
+      <url>https://oss.sonatype.org/content/groups/public</url>
     </repository>
     <!-- For old snapshots, please use groupId `com.jnaerator` and the following repo -->
     <repository>
        <id>nativelibs4java-repo</id>
-       <url>http://nativelibs4java.sourceforge.net/maven</url>
+       <url>https://nativelibs4java.sourceforge.net/maven</url>
      </repository>
   </repositories>
   <pluginRepositories>
     <pluginRepository>
       <id>sonatype</id>
       <name>Sonatype OSS Snapshots Repository</name>
-      <url>http://oss.sonatype.org/content/groups/public</url>
+      <url>https://oss.sonatype.org/content/groups/public</url>
     </pluginRepository>
    <!-- For old snapshots, please use groupId `com.jnaerator` and the following repo -->
    <pluginRepository>
      <id>nativelibs4java-repo</id>
-     <url>http://nativelibs4java.sourceforge.net/maven</url>
+     <url>https://nativelibs4java.sourceforge.net/maven</url>
    </pluginRepository>
   </pluginRepositories> ...
 </project>
@@ -71,7 +71,7 @@ Add the following lines to your pom.xml:
       ...
       <plugin>
         <groupId>com.nativelibs4java</groupId>
-        <artifactId>maven-jnaerator-plugin</artifactId>
+        <artifactId>jnaerator-maven-plugin</artifactId>
         <version>0.12-SNAPSHOT</version>
       </plugin>
       ...
@@ -83,7 +83,7 @@ Add the following lines to your pom.xml:
 
 Run JNAerator through Maven with the following command:
 ```
-mvn com.nativelibs4java:maven-jnaerator-plugin:generate
+mvn com.nativelibs4java:jnaerator-maven-plugin:generate
 ```
 
 That will create Java & Scala files in `target/generated-sources`
