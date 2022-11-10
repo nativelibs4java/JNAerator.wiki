@@ -12,16 +12,16 @@ JNAerator gathers the methods found in class definitions and protocols. It will 
 #Examples
 
 Create a JAR with wrappings for the AppKit and Foundation frameworks:
-```
+```bash
 java -Xmx1000m -jar jnaerator.jar -framework Foundation -framework AppKit -jar appkit-foundation.jar
 ```
 
 Create a JAR with Foundation, CoreFoundation, CoreGraphics and AppKit:
-```
+```bash
 java -Xmx1000m -jar ../../bin/jnaerator.jar -framework Foundation -framework AppKit -framework CoreFoundation -framework CoreGraphics
 ```
 
 Create a JAR with all of the system frameworks:
-```
+```bash
 java -Xmx1500m -jar jnaerator.jar `for F in /System/Library/Frameworks/*.framework ; do sed -E 's/^.*\/([^/]+)\.framework$/-framework \1/' ; done` -jar all-frameworks.jar
 ```

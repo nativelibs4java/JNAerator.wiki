@@ -12,7 +12,7 @@ JNAerator comes as a command-line tool with a limited GUI front-end.
 
 ## Syntax
 
-```
+```bash
 java -jar jnaerator.jar options headerFiles
 ```
 See [[Command Line Options And Environment Variables]] for more details.

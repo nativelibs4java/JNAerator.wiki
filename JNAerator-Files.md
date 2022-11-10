@@ -8,7 +8,7 @@ JNAerator files support :
 * line and block comments with the C syntax : `// line comment` `/* Block comment */`
 
 Here's a fancy example of such a file:
-```
+```bash
 -library Test -I$(MY_PROJECT_DIR)/include
 
 -DTEST=1 extraMacros.jnaerator // include some other .jnaerator file

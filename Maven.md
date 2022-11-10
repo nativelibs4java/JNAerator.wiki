@@ -82,7 +82,7 @@ Add the following lines to your pom.xml:
 ```
 
 Run JNAerator through Maven with the following command:
-```
+```bash
 mvn com.nativelibs4java:jnaerator-maven-plugin:generate
 ```
 

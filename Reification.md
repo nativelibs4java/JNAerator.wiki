@@ -2,7 +2,7 @@ A common use case
 
 Let's assume the following header from imaginary library LibGX (or OpenGX) :
  
-``` 
+```c
 typedef struct GXEntity_ GXEntity;
 GXEntity* gxCreateEntity(int someParam); 
 void gxEntitySetValue(GXEntity* entity, int key, int value); 
@@ -11,7 +11,7 @@ int gxEntityGetValue(GXEntity* entity, int key);
 
 With JNAerator up to version 0.9.4, it is generated (for BridJ runtime) as :
 
-```
+```java
 public native static TestLibrary.GXEntity gxCreateEntity(int someParam);
 public native static void gxEntitySetValue(TestLibrary.GXEntity entity, int key, int value);
 public native static int gxEntityGetValue(TestLibrary.GXEntity entity, int key); /// Pointer to unknown (opaque) type
@@ -26,7 +26,7 @@ Which is not very object-oriented (1-to-1 mapping to C API).
 
 What we'd like is :
 
-```
+```java
 public static class GXEntity extends TypedPointer {
     public GXEntity(long address) { super(address); }
     public GXEntity(Pointer address) { super(address); }
@@ -53,13 +53,13 @@ The issue is that these optimizations are only available for functions and metho
 The following methods won't benefit from assembler optimizations : public native static TestLibrary.GXEntity gxCreateEntity(int someParam); public native static void gxEntitySetValue(TestLibrary.GXEntity entity, int key, int value);
 
 But the following "direct"-style methods will be optimized : 
-```
+```java
 public native static @Ptr long gxCreateEntity(int someParam); 
 public native static void gxEntitySetValue(@Ptr long entity, int key, int value);
 ```
 
 So here's the pitch : when creating the shortcut methods described above, JNAerator creates a second function signature that's optimizable and calls it with the appropriate wrappers : 
-```
+```java
 native static @Ptr long gxCreateEntity(int someParam); 
 native static void gxEntitySetValue(@Ptr long entity, int key, int value); 
 
